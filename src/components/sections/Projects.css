@@ -44,19 +44,37 @@
 }
 
 .work-card__media {
+  position: relative;
   aspect-ratio: 16 / 10;
   margin: 0.6rem 0.6rem 0;
-  border-radius: calc(var(--radius-lg) - 0.6rem);
+  padding: 0.45rem;
+  border-radius: calc(var(--radius-lg) - 0.55rem);
   background: var(--color-well);
-  box-shadow: var(--shadow-inset);
+  box-shadow:
+    inset calc(var(--lx) * var(--d-md) * -0.75) calc(var(--ly) * var(--d-md) * -0.75) 12px var(--shadow-dark),
+    inset calc(var(--lx) * var(--d-md) * 0.75) calc(var(--ly) * var(--d-md) * 0.75) 12px var(--shadow-light);
   overflow: hidden;
 }
 
 .work-card__media img {
   width: 100%;
   height: 100%;
+  border-radius: calc(var(--radius-lg) - 0.9rem);
   object-fit: cover;
   object-position: top;
+}
+
+/* Casts a subtle inner lip shadow over the image edges so it sits visibly inside the well */
+.work-card__media:has(img)::after {
+  content: '';
+  position: absolute;
+  inset: 0.45rem;
+  border-radius: calc(var(--radius-lg) - 0.9rem);
+  pointer-events: none;
+  box-shadow:
+    inset calc(var(--lx) * -3px) calc(var(--ly) * -3px) 9px rgba(72, 62, 46, 0.22),
+    inset calc(var(--lx) * 2px) calc(var(--ly) * 2px) 6px rgba(255, 255, 255, 0.32),
+    inset 0 0 0 1px rgba(72, 62, 46, 0.09);
 }
 
 .work-card__placeholder {
@@ -174,20 +192,25 @@
 
 .work-card--featured {
   flex-direction: row;
-  align-items: stretch;
+  align-items: center;
 }
 
 .work-card--featured .work-card__media {
-  flex: 1.15 1 0;
-  aspect-ratio: auto;
-  min-height: 280px;
-  margin: 0.6rem;
+  flex: 1.3 1 0;
+  aspect-ratio: 2 / 1;
+  min-height: 0;
+  margin: 0.65rem;
+}
+
+.work-card--featured .work-card__media img {
+  object-fit: cover;
+  object-position: center;
 }
 
 .work-card--featured .work-card__body {
   flex: 1 1 0;
   justify-content: center;
-  padding: clamp(1.25rem, 3vw, 2.5rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
   padding-left: clamp(0.5rem, 1.5vw, 1rem);
   gap: 0.5rem;
 }
@@ -216,11 +239,12 @@
 @media (max-width: 839px) {
   .work-card--featured {
     flex-direction: column;
+    align-items: stretch;
   }
 
   .work-card--featured .work-card__media {
     flex: none;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 2 / 1;
     min-height: 0;
     margin: 0.6rem 0.6rem 0;
   }
