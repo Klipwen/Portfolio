@@ -1,0 +1,130 @@
+/* ==========================================================================
+   MY EXPERTISE
+   Flat rows on the page: thumbnail | text | arrow. Stacks on small screens.
+   ========================================================================== */
+
+#expertise {
+  padding-bottom: clamp(1.25rem, 2.5vw, 2.25rem);
+}
+
+.expertise {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(212, 196, 168, 0.6);
+}
+
+.expertise__row {
+  display: grid;
+  grid-template-columns: clamp(96px, 12vw, 140px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding-block: clamp(1.25rem, 2.5vw, 1.75rem);
+  border-bottom: 1px solid rgba(212, 196, 168, 0.6);
+}
+
+/* ---------- Thumbnail ---------- */
+
+.expertise__media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  background: var(--color-well);
+  box-shadow: var(--shadow-inset);
+  overflow: hidden;
+}
+
+.expertise__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.expertise__placeholder {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* ---------- Text ---------- */
+
+.expertise__content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.expertise__meta {
+  display: flex;
+  gap: 0.6rem;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+}
+
+.expertise__index {
+  color: var(--color-sand);
+}
+
+.expertise__title {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 800;
+  color: var(--color-slate);
+}
+
+.expertise__text {
+  max-width: 60ch;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.expertise__stack {
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-sage-deep);
+}
+
+/* ---------- Arrow ---------- */
+
+.expertise__action {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: var(--neu-border);
+  border-radius: 50%;
+  background: var(--color-cream);
+  color: var(--color-slate);
+  box-shadow: var(--shadow-raised-sm);
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+}
+
+.expertise__action:hover {
+  box-shadow: var(--shadow-inset);
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 599px) {
+  .expertise__row {
+    grid-template-columns: 72px minmax(0, 1fr);
+    align-items: start;
+    gap: 0.9rem;
+  }
+
+  .expertise__action {
+    grid-column: 2;
+    justify-self: start;
+    width: 40px;
+    height: 40px;
+  }
+}

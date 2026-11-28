@@ -1,0 +1,243 @@
+/* ==========================================================================
+   WORK
+   One featured project + a clean grid.
+   Grid: 3 cols -> 2 cols -> 1 col. Featured: side by side -> stacked.
+   ========================================================================== */
+
+/* ---------- Layout ---------- */
+
+.work {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.work__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.work__grid > li {
+  display: flex;
+  min-width: 0;
+}
+
+/* ---------- Card ---------- */
+
+.work-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-cream);
+  border: var(--neu-border);
+  box-shadow: var(--shadow-raised-md);
+  transition: box-shadow 0.25s ease;
+}
+
+.work-card:hover {
+  box-shadow: var(--shadow-raised-lg);
+}
+
+.work-card__media {
+  aspect-ratio: 16 / 10;
+  margin: 0.6rem 0.6rem 0;
+  border-radius: calc(var(--radius-lg) - 0.6rem);
+  background: var(--color-well);
+  box-shadow: var(--shadow-inset);
+  overflow: hidden;
+}
+
+.work-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.work-card__placeholder {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  background: transparent;
+  box-shadow: none;
+}
+
+.work-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: clamp(1.1rem, 2vw, 1.5rem);
+  min-width: 0;
+}
+
+.work-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+}
+
+.work-card__year {
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.work-card__title {
+  font-size: clamp(1.2rem, 2vw, 1.4rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--color-slate);
+  overflow-wrap: anywhere;
+}
+
+.work-card__type {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.work-card__summary {
+  margin-top: 0.35rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.work-card__stack {
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-sage-deep);
+}
+
+/* The whole card is clickable via the stretched button area */
+.work-card__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding: 1rem 0 0;
+  border: 0;
+  background: none;
+  color: var(--color-slate);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.work-card__open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.work-card__arrow {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-cream);
+  border: var(--neu-border);
+  box-shadow: var(--shadow-raised-sm);
+  transition: box-shadow 0.2s ease;
+}
+
+.work-card:hover .work-card__arrow {
+  box-shadow: var(--shadow-inset);
+}
+
+.work-card__open:focus-visible {
+  outline: none;
+}
+
+.work-card:has(.work-card__open:focus-visible) {
+  outline: 2px solid var(--color-slate);
+  outline-offset: 3px;
+}
+
+/* ---------- Featured: image beside text ---------- */
+
+.work-card--featured {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.work-card--featured .work-card__media {
+  flex: 1.15 1 0;
+  aspect-ratio: auto;
+  min-height: 280px;
+  margin: 0.6rem;
+}
+
+.work-card--featured .work-card__body {
+  flex: 1 1 0;
+  justify-content: center;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  padding-left: clamp(0.5rem, 1.5vw, 1rem);
+  gap: 0.5rem;
+}
+
+.work-card--featured .work-card__title {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+.work-card--featured .work-card__summary {
+  font-size: 1rem;
+}
+
+.work-card--featured .work-card__open {
+  margin-top: 0;
+  padding-top: 1.25rem;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1099px) {
+  .work__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 839px) {
+  .work-card--featured {
+    flex-direction: column;
+  }
+
+  .work-card--featured .work-card__media {
+    flex: none;
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+    margin: 0.6rem 0.6rem 0;
+  }
+
+  .work-card--featured .work-card__body {
+    justify-content: flex-start;
+    padding: clamp(1.1rem, 2vw, 1.5rem);
+  }
+
+  .work-card--featured .work-card__open {
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .work__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

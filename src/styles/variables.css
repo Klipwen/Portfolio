@@ -1,0 +1,83 @@
+/* ==========================================================================
+   DESIGN TOKENS
+   Palette, typography, spacing and the neumorphic shadow system.
+   Every other stylesheet reads from these variables. Change them here once.
+   ========================================================================== */
+
+:root {
+  /* ---- Palette ---- */
+  --color-cream: #f4f1de;   /* canvas + raised surfaces (60-70%) */
+  --color-sand: #d4c4a8;    /* wells, dividers, secondary panels (15-25%) */
+  --color-sage: #778d7a;    /* accents, tags, indicators (5-10%) */
+  --color-slate: #415a77;   /* text, CTAs, active states (5-10%) */
+
+  /* Derived tones (kept close to the palette) */
+  --color-well: #ece6d1;        /* cream with a touch of sand, used for recessed wells */
+  --color-sage-deep: #5c7360;   /* sage darkened so small text stays readable */
+  --color-text: var(--color-slate);
+  --color-text-muted: #55708c;
+
+  /* ---- Neumorphic light source ----
+     --lx / --ly point toward the light. (-1, -1) = top-left.
+     The light slider in the UI changes --lx at runtime. */
+  --lx: -1;
+  --ly: -1;
+  --shadow-dark: #d3cbb4;
+  --shadow-light: #ffffff;
+
+  /* Offset + blur pairs per elevation (shrunk on small screens below) */
+  --d-sm: 4px;
+  --b-sm: 8px;
+  --d-md: 8px;
+  --b-md: 16px;
+  --d-lg: 14px;
+  --b-lg: 28px;
+
+  /* Raised: dark shadow away from the light, white highlight toward it */
+  --shadow-raised-sm:
+    calc(var(--lx) * var(--d-sm) * -1) calc(var(--ly) * var(--d-sm) * -1) var(--b-sm) var(--shadow-dark),
+    calc(var(--lx) * var(--d-sm)) calc(var(--ly) * var(--d-sm)) var(--b-sm) var(--shadow-light);
+  --shadow-raised-md:
+    calc(var(--lx) * var(--d-md) * -1) calc(var(--ly) * var(--d-md) * -1) var(--b-md) var(--shadow-dark),
+    calc(var(--lx) * var(--d-md)) calc(var(--ly) * var(--d-md)) var(--b-md) var(--shadow-light);
+  --shadow-raised-lg:
+    calc(var(--lx) * var(--d-lg) * -1) calc(var(--ly) * var(--d-lg) * -1) var(--b-lg) var(--shadow-dark),
+    calc(var(--lx) * var(--d-lg)) calc(var(--ly) * var(--d-lg)) var(--b-lg) var(--shadow-light);
+
+  /* Inset: the same two shadows, drawn inside the element */
+  --shadow-inset:
+    inset calc(var(--lx) * var(--d-sm) * -1) calc(var(--ly) * var(--d-sm) * -1) var(--b-sm) var(--shadow-dark),
+    inset calc(var(--lx) * var(--d-sm)) calc(var(--ly) * var(--d-sm)) var(--b-sm) var(--shadow-light);
+
+  /* Whisper edge that keeps contours crisp */
+  --neu-border: 1px solid rgba(255, 255, 255, 0.65);
+
+  /* ---- Typography ---- */
+  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* ---- Shape ---- */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* ---- Layout ---- */
+  --container-width: 82.5rem; /* 1320px at the default font size */
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --card-padding: clamp(1.25rem, 3vw, 2.25rem);
+  --section-space: clamp(3rem, 8vw, 6rem);
+  --nav-height: 64px;
+}
+
+/* Softer, tighter shadows on small screens so they never look heavy */
+@media (max-width: 640px) {
+  :root {
+    --d-sm: 3px;
+    --b-sm: 6px;
+    --d-md: 5px;
+    --b-md: 10px;
+    --d-lg: 8px;
+    --b-lg: 16px;
+  }
+}

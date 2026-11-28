@@ -1,0 +1,175 @@
+/* ==========================================================================
+   SHARED NEUMORPHIC PRIMITIVES
+   .neu-card   raised surface
+   .neu-well   recessed (inset) surface
+   .neu-button raised button that sinks when pressed
+   .neu-pill   small raised label
+   ========================================================================== */
+
+/* ---------- Card ---------- */
+
+.neu-card {
+  background: var(--color-cream);
+  border: var(--neu-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-raised-md);
+  padding: var(--card-padding);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.neu-card--float {
+  box-shadow: var(--shadow-raised-lg);
+}
+
+.neu-card--interactive:hover {
+  box-shadow: var(--shadow-raised-lg);
+  transform: translateY(-3px);
+}
+
+/* Panels that float above the page (modals, popovers) stay flat:
+   a soft shadow or highlight looks muddy when it lands on the content underneath. */
+.neu-card.overlay-surface {
+  box-shadow: none;
+  border: 1px solid var(--color-sand);
+}
+
+/* ---------- Well ---------- */
+
+.neu-well {
+  background: var(--color-well);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-inset);
+}
+
+/* ---------- Pill / tag ---------- */
+
+.neu-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-cream);
+  border: var(--neu-border);
+  box-shadow: var(--shadow-raised-sm);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-sage-deep);
+  white-space: nowrap;
+}
+
+/* ---------- Button ---------- */
+
+.neu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.75rem 1.6rem;
+  border: var(--neu-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-cream);
+  color: var(--color-slate);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--shadow-raised-sm);
+  transition: box-shadow 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.neu-button:hover {
+  box-shadow: var(--shadow-raised-md);
+  transform: translateY(-1px);
+}
+
+.neu-button:active,
+.neu-button.is-pressed {
+  box-shadow: var(--shadow-inset);
+  transform: translateY(0);
+}
+
+/* Primary call to action: slate blue */
+.neu-button--primary {
+  background: var(--color-slate);
+  border-color: transparent;
+  color: var(--color-cream);
+}
+
+.neu-button--primary:active,
+.neu-button--primary.is-pressed {
+  box-shadow: inset 3px 3px 7px rgba(0, 0, 0, 0.35), inset -3px -3px 7px rgba(255, 255, 255, 0.12);
+}
+
+/* Secondary: sits in a recessed well, rises when pressed */
+.neu-button--well {
+  background: var(--color-well);
+  box-shadow: var(--shadow-inset);
+}
+
+.neu-button--well:hover {
+  box-shadow: var(--shadow-inset);
+  transform: none;
+}
+
+.neu-button--well:active,
+.neu-button--well.is-pressed {
+  box-shadow: var(--shadow-raised-sm);
+}
+
+.neu-button--small {
+  min-height: 40px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.85rem;
+}
+
+.neu-button--icon {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+}
+
+.neu-button--icon.neu-button--small {
+  width: 40px;
+  height: 40px;
+}
+
+/* Tab-style button (project filters): active tab sinks into a well */
+.neu-button.is-active {
+  background: var(--color-well);
+  box-shadow: var(--shadow-inset);
+  transform: none;
+}
+
+/* ---------- Section heading ---------- */
+
+.section-heading {
+  position: relative;
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+.section-heading::after {
+  content: '';
+  width: 36px;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--color-sand);
+  margin-top: 0.15rem;
+}
+
+.section-heading__title {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 800;
+}
+
+.section-heading__subtitle {
+  max-width: 38rem;
+  color: var(--color-text-muted);
+}

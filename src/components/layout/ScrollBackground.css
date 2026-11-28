@@ -1,0 +1,105 @@
+/* ==========================================================================
+   SCROLL-INTERACTIVE TOPOGRAPHIC BACKGROUND
+   Fixed viewport canvas + whisper-soft ambient washes that shift on scroll.
+   Sits cleanly behind content without hurting neumorphic shadow clarity.
+   ========================================================================== */
+
+.scroll-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+.scroll-bg__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  /* Softly quiets lines across the central reading corridor while keeping outer
+     edges, corners, and open margins crisp and clearly visible on scroll */
+  mask-image: radial-gradient(
+    ellipse 62% 50% at 48% 50%,
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0.34) 44%,
+    rgba(0, 0, 0, 0.78) 76%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 62% 50% at 48% 50%,
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0.34) 44%,
+    rgba(0, 0, 0, 0.78) 76%,
+    rgba(0, 0, 0, 1) 100%
+  );
+}
+
+/* Ultra-soft atmospheric color washes that drift gently with scroll progress */
+
+.scroll-bg__wash {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.scroll-bg__wash--sand {
+  top: -18%;
+  right: -12%;
+  width: clamp(320px, 52vw, 760px);
+  height: clamp(320px, 52vw, 760px);
+  background: radial-gradient(
+    circle,
+    rgba(212, 196, 168, 0.24) 0%,
+    rgba(212, 196, 168, 0.08) 48%,
+    transparent 74%
+  );
+}
+
+.scroll-bg__wash--sage {
+  bottom: -20%;
+  left: -14%;
+  width: clamp(300px, 48vw, 700px);
+  height: clamp(300px, 48vw, 700px);
+  background: radial-gradient(
+    circle,
+    rgba(119, 141, 122, 0.13) 0%,
+    rgba(119, 141, 122, 0.04) 50%,
+    transparent 74%
+  );
+}
+
+@media (max-width: 767px) {
+  .scroll-bg__canvas {
+    mask-image: radial-gradient(
+      ellipse 88% 46% at 50% 50%,
+      rgba(0, 0, 0, 0.2) 0%,
+      rgba(0, 0, 0, 0.36) 52%,
+      rgba(0, 0, 0, 0.85) 86%,
+      rgba(0, 0, 0, 0.95) 100%
+    );
+    -webkit-mask-image: radial-gradient(
+      ellipse 88% 46% at 50% 50%,
+      rgba(0, 0, 0, 0.2) 0%,
+      rgba(0, 0, 0, 0.36) 52%,
+      rgba(0, 0, 0, 0.85) 86%,
+      rgba(0, 0, 0, 0.95) 100%
+    );
+  }
+}
+
+@media (max-width: 639px) {
+  .scroll-bg__wash--sand {
+    opacity: 0.75;
+  }
+
+  .scroll-bg__wash--sage {
+    opacity: 0.75;
+  }
+}
