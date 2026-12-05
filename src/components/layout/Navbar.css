@@ -20,17 +20,35 @@
 }
 
 .navbar__logo {
-  display: inline-flex;
-  align-items: center;
-  height: 36px;
-  padding-inline: 1.15rem;
-  border-radius: var(--radius-pill);
-  font-family: var(--font-heading);
-  font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--color-cream);
+  border: var(--neu-border);
+  box-shadow: var(--shadow-raised-sm);
   text-decoration: none;
-  color: var(--color-slate);
+  flex-shrink: 0;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.navbar__logo:hover {
+  box-shadow: var(--shadow-raised-md);
+  transform: translateY(-1px);
+}
+
+.navbar__logo:active {
+  box-shadow: var(--shadow-inset);
+  transform: translateY(0);
+}
+
+.navbar__avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: contain;
 }
 
 /* ---------- Desktop Navigation Links ---------- */

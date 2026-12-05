@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import NeuButton from '../common/NeuButton';
 import { navLinks, profile } from '../../data/siteData';
+import { smoothScrollTo } from '../../hooks/useSmoothScroll';
+import chibiAvatar from '../../assets/personal/avatar-chibi.png';
 import './Navbar.css';
 
 export default function Navbar({ activeId, onSelect }) {
@@ -42,14 +44,7 @@ export default function Navbar({ activeId, onSelect }) {
 
     const target = document.getElementById(linkId);
     if (target) {
-      const navOffset = 80;
-      const elementPosition = target.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - navOffset;
-
-      window.scrollTo({
-        top: Math.max(0, offsetPosition),
-        behavior: 'smooth',
-      });
+      smoothScrollTo(target, -80);
     }
   };
 
@@ -57,14 +52,14 @@ export default function Navbar({ activeId, onSelect }) {
     <header className="navbar">
       <div className="container">
         <nav className="navbar__bar neu-card" aria-label="Main navigation">
-          {/* Logo Monogram */}
+          {/* Raised Chibi Avatar Home Button */}
           <a
-            className="navbar__logo neu-well"
+            className="navbar__logo"
             href="#home"
             onClick={(e) => handleNavClick(e, 'home')}
             aria-label={`${profile.name} - Home`}
           >
-            {profile.monogram}
+            <img src={chibiAvatar} alt={profile.monogram} className="navbar__avatar" />
           </a>
 
           {/* Desktop Navigation Links with Smooth Sliding Highlight */}

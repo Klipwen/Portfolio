@@ -1,16 +1,14 @@
-import Icon from '../common/Icon';
 import Modal from '../common/Modal';
 import NeuButton from '../common/NeuButton';
 import NeuWell from '../common/NeuWell';
 import ImagePlaceholder from '../common/ImagePlaceholder';
-import { profile } from '../../data/siteData';
 import { getProjectImage } from '../../utils/assetLoader';
 import './ProjectModal.css';
 
 const LINK_BUTTONS = [
-  { key: 'playStore', label: 'Google Play Store', icon: 'smartphone' },
-  { key: 'liveDemo', label: 'Live Web Demo', icon: 'globe' },
-  { key: 'github', label: 'GitHub Repo', icon: 'github' },
+  { key: 'playStore', label: 'Google Play Store' },
+  { key: 'liveDemo', label: 'Live Demo' },
+  { key: 'prototype', label: 'View Prototype' },
 ];
 
 // Case-study style quick view for a single project.
@@ -18,7 +16,8 @@ export default function ProjectModal({ project, onClose }) {
   if (!project) return null;
 
   const image = getProjectImage(project.imageKey);
-  const availableLinks = LINK_BUTTONS.filter((link) => project.links[link.key]);
+  const links = project.links || {};
+  const availableLinks = LINK_BUTTONS.filter((link) => links[link.key]);
 
   return (
     <Modal open onClose={onClose} title={`${project.title} case study`} wide>
@@ -58,33 +57,23 @@ export default function ProjectModal({ project, onClose }) {
             ))}
           </ul>
 
-          <div className="project-modal__actions">
-            {availableLinks.length > 0 ? (
-              availableLinks.map((link) => (
+          {availableLinks.length > 0 && (
+            <div className="project-modal__actions">
+              {availableLinks.map((link, index) => (
                 <NeuButton
                   key={link.key}
                   size="small"
-                  variant={link.key === 'github' ? 'default' : 'primary'}
-                  href={project.links[link.key]}
+                  variant={index === 0 ? 'primary' : 'default'}
+                  href={links[link.key]}
                   target="_blank"
                   rel="noreferrer"
                   icon="arrow-up-right"
                 >
                   {link.label}
                 </NeuButton>
-              ))
-            ) : (
-              <NeuButton
-                size="small"
-                href={profile.github}
-                target="_blank"
-                rel="noreferrer"
-                icon="arrow-up-right"
-              >
-                See more on GitHub
-              </NeuButton>
-            )}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </Modal>

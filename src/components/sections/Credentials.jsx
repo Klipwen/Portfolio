@@ -111,9 +111,6 @@ export default function Credentials() {
                   <ul className="cred-group__list">
                     {group.items.map((item) => (
                       <li key={item.title} className="cred-row">
-                        <span className="cred-row__icon" aria-hidden="true">
-                          <Icon name="badge" size={15} />
-                        </span>
                         <div className="cred-row__text">
                           <p className="cred-row__title">{item.title}</p>
                           <p className="cred-row__issuer">{item.issuer}</p>

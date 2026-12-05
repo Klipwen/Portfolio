@@ -1,20 +1,53 @@
 /* ==========================================================================
    WORK
-   One featured project + a clean grid.
-   Grid: 3 cols -> 2 cols -> 1 col. Featured: side by side -> stacked.
+   Curated editorial layout:
+     1. Featured Presyohan spotlight card on top
+     2. Spacious 2-column grid (4 shown initially -> expands cleanly to all 10)
+     3. Tactile "See more projects" toggle with zero orphaned cards
    ========================================================================== */
+
+/* ---------- Section Header ---------- */
+
+.work__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.work__top .section-heading {
+  margin-bottom: 0;
+}
+
+.work__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-cream);
+  border: var(--neu-border);
+  box-shadow: var(--shadow-raised-sm);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-sage-deep);
+  white-space: nowrap;
+}
 
 /* ---------- Layout ---------- */
 
 .work {
   display: flex;
   flex-direction: column;
-  gap: clamp(1.25rem, 2.5vw, 2rem);
+  gap: clamp(1.75rem, 3.2vw, 2.5rem);
 }
 
 .work__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.25rem, 2.5vw, 2rem);
 }
 
@@ -23,7 +56,7 @@
   min-width: 0;
 }
 
-/* ---------- Card ---------- */
+/* ---------- Card Base ---------- */
 
 .work-card {
   position: relative;
@@ -43,12 +76,14 @@
   box-shadow: var(--shadow-raised-lg);
 }
 
+/* Recessed Image Well with Physical Inner-Lip Depth */
+
 .work-card__media {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   margin: 0.6rem 0.6rem 0;
-  padding: 0.45rem;
-  border-radius: calc(var(--radius-lg) - 0.55rem);
+  padding: 0.42rem;
+  border-radius: calc(var(--radius-lg) - 0.5rem);
   background: var(--color-well);
   box-shadow:
     inset calc(var(--lx) * var(--d-md) * -0.75) calc(var(--ly) * var(--d-md) * -0.75) 12px var(--shadow-dark),
@@ -59,17 +94,16 @@
 .work-card__media img {
   width: 100%;
   height: 100%;
-  border-radius: calc(var(--radius-lg) - 0.9rem);
+  border-radius: calc(var(--radius-lg) - 0.85rem);
   object-fit: cover;
   object-position: top;
 }
 
-/* Casts a subtle inner lip shadow over the image edges so it sits visibly inside the well */
 .work-card__media:has(img)::after {
   content: '';
   position: absolute;
-  inset: 0.45rem;
-  border-radius: calc(var(--radius-lg) - 0.9rem);
+  inset: 0.42rem;
+  border-radius: calc(var(--radius-lg) - 0.85rem);
   pointer-events: none;
   box-shadow:
     inset calc(var(--lx) * -3px) calc(var(--ly) * -3px) 9px rgba(72, 62, 46, 0.22),
@@ -85,13 +119,71 @@
   box-shadow: none;
 }
 
+/* Card Body */
+
 .work-card__body {
   display: flex;
   flex: 1;
   flex-direction: column;
   gap: 0.4rem;
-  padding: clamp(1.1rem, 2vw, 1.5rem);
+  padding: clamp(0.95rem, 1.8vw, 1.25rem) clamp(1.1rem, 2vw, 1.4rem) clamp(1rem, 1.8vw, 1.2rem);
   min-width: 0;
+}
+
+/* Grid Card Header: Title + Quiet Status/Year */
+
+.work-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 0.85rem;
+  flex-wrap: wrap;
+}
+
+.work-card__title {
+  font-size: clamp(1.1rem, 1.5vw, 1.28rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--color-slate);
+  overflow-wrap: anywhere;
+}
+
+.work-card__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.work-card__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-sage);
+  flex-shrink: 0;
+}
+
+.work-card__dot--pulse {
+  width: 7px;
+  height: 7px;
+  box-shadow: 0 0 0 3px rgba(119, 141, 122, 0.26);
+  animation: work-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes work-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px rgba(119, 141, 122, 0.26);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(119, 141, 122, 0.1);
+  }
 }
 
 .work-card__meta {
@@ -99,11 +191,23 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  flex-wrap: wrap;
   font-family: var(--font-heading);
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  color: var(--color-sage-deep);
+}
+
+.work-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.34rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: rgba(119, 141, 122, 0.14);
+  border: 1px solid rgba(119, 141, 122, 0.25);
   color: var(--color-sage-deep);
 }
 
@@ -112,42 +216,50 @@
   color: var(--color-text-muted);
 }
 
-.work-card__title {
-  font-size: clamp(1.2rem, 2vw, 1.4rem);
-  font-weight: 800;
-  line-height: 1.2;
-  color: var(--color-slate);
-  overflow-wrap: anywhere;
-}
-
 .work-card__type {
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--color-text-muted);
 }
 
 .work-card__summary {
-  margin-top: 0.35rem;
-  font-size: 0.92rem;
-  line-height: 1.6;
+  font-size: 0.89rem;
+  line-height: 1.55;
   color: var(--color-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Compact Footer Bar: Stack + Tactile Arrow */
+
+.work-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(212, 196, 168, 0.42);
 }
 
 .work-card__stack {
-  margin-top: 0.35rem;
-  font-size: 0.78rem;
+  min-width: 0;
+  font-size: 0.77rem;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.4;
   color: var(--color-sage-deep);
 }
 
-/* The whole card is clickable via the stretched button area */
+/* Full-Card Click Area */
+
 .work-card__open {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
   margin-top: auto;
-  padding: 1rem 0 0;
+  padding: 0.85rem 0 0;
   border: 0;
   background: none;
   color: var(--color-slate);
@@ -155,6 +267,12 @@
   font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
+}
+
+.work-card__open--icon {
+  margin-top: 0;
+  padding: 0;
+  flex-shrink: 0;
 }
 
 .work-card__open::after {
@@ -166,8 +284,8 @@
 .work-card__arrow {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: var(--color-cream);
   border: var(--neu-border);
@@ -183,23 +301,32 @@
   outline: none;
 }
 
-.work-card:has(.work-card__open:focus-visible) {
+.work-card:has(.work-card__open:focus-visible),
+.work-card:has(.work-card__cta:focus-visible) {
   outline: 2px solid var(--color-slate);
   outline-offset: 3px;
 }
 
-/* ---------- Featured: image beside text ---------- */
+/* ---------- Featured Spotlight (Presyohan Mobile) ---------- */
 
 .work-card--featured {
   flex-direction: row;
   align-items: center;
+  padding: clamp(0.45rem, 1vw, 0.75rem);
+  background: linear-gradient(145deg, #f8f5e6 0%, var(--color-cream) 58%, #eee8d4 100%);
+  border: 1px solid rgba(65, 90, 119, 0.16);
+  box-shadow: var(--shadow-raised-lg);
+}
+
+.work-card--featured:hover {
+  box-shadow: var(--shadow-raised-lg);
 }
 
 .work-card--featured .work-card__media {
-  flex: 1.3 1 0;
+  flex: 1.32 1 0;
   aspect-ratio: 2 / 1;
   min-height: 0;
-  margin: 0.65rem;
+  margin: 0.35rem;
 }
 
 .work-card--featured .work-card__media img {
@@ -210,58 +337,127 @@
 .work-card--featured .work-card__body {
   flex: 1 1 0;
   justify-content: center;
-  padding: clamp(1.25rem, 3vw, 2.25rem);
-  padding-left: clamp(0.5rem, 1.5vw, 1rem);
+  padding: clamp(1rem, 2.4vw, 1.85rem) clamp(1rem, 2.2vw, 1.75rem);
+  padding-left: clamp(0.75rem, 1.8vw, 1.4rem);
   gap: 0.5rem;
 }
 
 .work-card--featured .work-card__title {
-  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  margin-top: 0.15rem;
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  letter-spacing: -0.025em;
 }
 
 .work-card--featured .work-card__summary {
-  font-size: 1rem;
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  font-size: 0.96rem;
+  line-height: 1.62;
 }
 
-.work-card--featured .work-card__open {
-  margin-top: 0;
-  padding-top: 1.25rem;
+.work-card--featured .work-card__stack {
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+}
+
+.work-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.7rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid rgba(212, 196, 168, 0.5);
+}
+
+/* Clicking anywhere on the featured card opens the case study */
+.work-card__cta {
+  position: static;
+}
+
+.work-card__cta:hover,
+.work-card__cta:active {
+  transform: none;
+}
+
+.work-card__cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.work-card__cta:focus-visible {
+  outline: none;
+}
+
+/* Direct external Play Store button sits cleanly above the full-card click layer */
+.work-card__external {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- "See More Projects" Bar ---------- */
+
+.work__more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.85rem, 2.5vw, 1.5rem);
+  margin-top: 0.25rem;
+}
+
+.work__more-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 196, 168, 0.7),
+    transparent
+  );
 }
 
 /* ---------- Responsive ---------- */
 
-@media (max-width: 1099px) {
-  .work__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 839px) {
+@media (max-width: 859px) {
   .work-card--featured {
     flex-direction: column;
     align-items: stretch;
+    padding: 0.45rem;
   }
 
   .work-card--featured .work-card__media {
     flex: none;
     aspect-ratio: 2 / 1;
     min-height: 0;
-    margin: 0.6rem 0.6rem 0;
+    margin: 0.2rem 0.2rem 0;
   }
 
   .work-card--featured .work-card__body {
     justify-content: flex-start;
-    padding: clamp(1.1rem, 2vw, 1.5rem);
-  }
-
-  .work-card--featured .work-card__open {
-    margin-top: auto;
-    padding-top: 1rem;
+    padding: 1rem 0.85rem 0.95rem;
   }
 }
 
-@media (max-width: 639px) {
+@media (max-width: 679px) {
   .work__grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 1.15rem;
+  }
+
+  .work__more-line {
+    display: none;
+  }
+
+  .work__more .neu-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 479px) {
+  .work-card__actions .neu-button {
+    width: 100%;
   }
 }

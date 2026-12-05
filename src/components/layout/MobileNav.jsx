@@ -1,5 +1,6 @@
 import Icon from '../common/Icon';
 import { navLinks } from '../../data/siteData';
+import { smoothScrollTo } from '../../hooks/useSmoothScroll';
 import './MobileNav.css';
 
 export default function MobileNav({ activeId, onSelect }) {
@@ -14,14 +15,7 @@ export default function MobileNav({ activeId, onSelect }) {
 
     const target = document.getElementById(linkId);
     if (target) {
-      const navOffset = 80;
-      const elementPosition = target.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - navOffset;
-
-      window.scrollTo({
-        top: Math.max(0, offsetPosition),
-        behavior: 'smooth',
-      });
+      smoothScrollTo(target, -80);
     }
   };
 

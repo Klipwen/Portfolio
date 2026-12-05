@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import NeuButton from '../common/NeuButton';
 import Icon from '../common/Icon';
+import { smoothScrollTo } from '../../hooks/useSmoothScroll';
 import './BackToTop.css';
 
 // Floating circular button that appears after scrolling down a little.
@@ -20,7 +21,7 @@ export default function BackToTop() {
       className={`back-to-top ${visible ? 'is-visible' : ''}`}
       aria-label="Back to top"
       tabIndex={visible ? 0 : -1}
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      onClick={() => smoothScrollTo(0, 0)}
     >
       <Icon name="arrow-up" size={20} />
     </NeuButton>

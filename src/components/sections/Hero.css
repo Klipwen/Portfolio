@@ -1,12 +1,18 @@
 /* ==========================================================================
    HERO
-   Clean editorial 2-column layout: crisp typography on the left, a single
-   sculpted portrait card on the right (no floating pills or spinning rings).
+   Clean editorial 2-column layout: crisp typography on the left, a hanging
+   flippable ID card on the right (Front: Portrait | Back: Presyohan App).
    ========================================================================== */
+
+@property --swing-deg {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: -3deg;
+}
 
 .hero {
   position: relative;
-  padding-top: clamp(1.25rem, 3vw, 2.5rem);
+  padding-top: clamp(0.5rem, 1.5vw, 1.25rem);
   padding-bottom: clamp(2rem, 4vw, 3.5rem);
 }
 
@@ -34,7 +40,6 @@
   min-width: 0;
 }
 
-/* Clean Inline Availability Indicator (No Pill Clutter) */
 .hero__status {
   display: inline-flex;
   align-items: center;
@@ -67,7 +72,6 @@
   }
 }
 
-/* Editorial Display Title */
 .hero__title {
   display: flex;
   flex-direction: column;
@@ -95,7 +99,6 @@
   color: var(--color-text-muted);
 }
 
-/* Primary Action Buttons */
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -104,7 +107,6 @@
   margin-top: 0.25rem;
 }
 
-/* Quiet Inline Utility Links (No Heavy Recessed Dock) */
 .hero__utils {
   display: flex;
   flex-wrap: wrap;
@@ -166,7 +168,7 @@
   box-shadow: var(--shadow-raised-sm);
 }
 
-/* ---------- Right Column: Clean Editorial Portrait Card ---------- */
+/* ---------- Right Column: Hanging Flippable ID Card ---------- */
 
 .hero__visual {
   display: flex;
@@ -174,16 +176,163 @@
   min-width: 0;
 }
 
+.hero__hanger {
+  --sling-space: 3rem;
+  --sling-h: 18rem;
+  --eyelet-y: 0.95rem;
+  width: 100%;
+  max-width: 22.5rem;
+  padding-top: var(--sling-space);
+  padding-bottom: 0.75rem;
+}
+
+/* Static hover hit-box so the card never flickers while straightening or flipping */
+.hero__badge-wrap {
+  position: relative;
+  width: 100%;
+  cursor: pointer;
+}
+
+/* V-Shaped Lanyard Sling extending upward behind the sticky navbar */
+.hero__sling {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - var(--eyelet-y));
+  width: min(105%, 23rem);
+  height: var(--sling-h);
+  transform: translateX(-50%);
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Slate fastener pin capping the strap apex directly on the swing pivot */
+.hero__pin {
+  position: absolute;
+  top: var(--eyelet-y);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-slate);
+  box-shadow:
+    inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.3),
+    0 2px 4px rgba(65, 90, 119, 0.35);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Pendulum Layer: gentle slow swing at rest; straightens to 0deg & stops on hover/flip */
+.hero__pendulum {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  perspective: 1100px;
+  transform-origin: 50% var(--eyelet-y);
+  transform: rotate(var(--swing-deg));
+  animation: hero-id-swing 6.5s ease-in-out infinite;
+  transition: --swing-deg 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.hero__badge-wrap:hover .hero__pendulum,
+.hero__badge-wrap:focus-within .hero__pendulum,
+.hero__badge-wrap.is-flipped .hero__pendulum {
+  animation: none;
+  --swing-deg: 0deg;
+}
+
+@keyframes hero-id-swing {
+  0%,
+  100% {
+    --swing-deg: -4.2deg;
+  }
+  50% {
+    --swing-deg: -1.4deg;
+  }
+}
+
+@keyframes hero-id-swing-mobile {
+  0%,
+  100% {
+    --swing-deg: -3.4deg;
+  }
+  50% {
+    --swing-deg: -1.2deg;
+  }
+}
+
+/* 3D Flipper Layer */
+.hero__flipper {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero__badge-wrap:hover .hero__flipper,
+.hero__badge-wrap:focus-within .hero__flipper,
+.hero__badge-wrap.is-flipped .hero__flipper {
+  transform: rotateY(180deg);
+}
+
+/* Shared Front & Back Card Geometry */
 .hero__card {
   margin: 0;
   width: 100%;
-  max-width: 23.5rem;
-  padding: 0.7rem 0.7rem 1.05rem;
+  padding: 1.85rem 0.7rem 1.05rem;
   border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
 }
+
+.hero__face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.hero__face--front {
+  position: relative;
+}
+
+.hero__face--back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  padding: 1.9rem 1.1rem 1.05rem;
+  justify-content: stretch;
+  background: var(--color-cream);
+  pointer-events: none;
+}
+
+.hero__badge-wrap:hover .hero__face--front,
+.hero__badge-wrap:focus-within .hero__face--front,
+.hero__badge-wrap.is-flipped .hero__face--front {
+  pointer-events: none;
+}
+
+.hero__badge-wrap:hover .hero__face--back,
+.hero__badge-wrap:focus-within .hero__face--back,
+.hero__badge-wrap.is-flipped .hero__face--back {
+  pointer-events: auto;
+}
+
+/* Recessed punched eyelet carved into top-center of both faces */
+.hero__eyelet {
+  position: absolute;
+  top: var(--eyelet-y);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-well);
+  box-shadow: var(--shadow-inset);
+}
+
+/* ---------- Front Face: Portrait ---------- */
 
 .hero__frame {
   width: 100%;
@@ -237,6 +386,216 @@
   white-space: nowrap;
 }
 
+/* ---------- Back Face: Presyohan App Showcase ---------- */
+
+.hero__back-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.hero__back-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(212, 196, 168, 0.55);
+}
+
+.hero__back-kicker {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-slate);
+  white-space: nowrap;
+}
+
+.hero__back-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-family: var(--font-heading);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+  white-space: nowrap;
+}
+
+/* Open, Airy Phone + Brand Lockup */
+.hero__back-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.25rem;
+}
+
+/* Crisp Floating Mini Phone Frame */
+.hero__back-phone {
+  width: 96px;
+  aspect-ratio: 385 / 835;
+  border-radius: 14px;
+  border: 2.5px solid #263647;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow:
+    0 12px 24px rgba(65, 90, 119, 0.16),
+    0 3px 8px rgba(65, 90, 119, 0.1);
+  flex-shrink: 0;
+}
+
+.hero__back-phone img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Brand Lockup beside Phone */
+.hero__back-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  min-width: 0;
+  text-align: left;
+}
+
+.hero__back-title {
+  font-family: var(--font-heading);
+  font-size: 1.32rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--color-slate);
+}
+
+.hero__back-sub {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* Chibi Avatar + GCJ Creator Signature */
+.hero__back-creator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(212, 196, 168, 0.48);
+  width: 100%;
+}
+
+.hero__back-avatar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-well);
+  border: var(--neu-border);
+  box-shadow: var(--shadow-raised-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.hero__back-avatar img {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+}
+
+.hero__back-by {
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+}
+
+.hero__back-by strong {
+  font-weight: 800;
+  color: var(--color-slate);
+  letter-spacing: 0.04em;
+}
+
+/* Clean Flat 3-Stat Bar */
+.hero__back-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(212, 196, 168, 0.55);
+}
+
+.hero__back-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.08rem;
+  padding-inline: 0.25rem;
+}
+
+.hero__back-stat + .hero__back-stat {
+  border-left: 1px solid rgba(212, 196, 168, 0.7);
+}
+
+.hero__back-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-family: var(--font-heading);
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--color-slate);
+  line-height: 1.2;
+}
+
+.hero__back-num--rating svg {
+  color: #d9822b;
+  fill: #d9822b;
+}
+
+.hero__back-label {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Stacked Full-Width CTAs */
+.hero__back-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.hero__back-btn {
+  width: 100%;
+  min-height: 36px;
+  padding: 0.42rem 0.85rem;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+}
+
+.hero__back-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
 /* ---------- Stats Bar Container ---------- */
 
 .hero__stats {
@@ -278,16 +637,144 @@
     justify-content: center;
   }
 
-  .hero__card {
-    max-width: 19.5rem;
+  .hero__hanger {
+    --sling-space: 2.75rem;
+    --sling-h: 14rem;
+    max-width: 19rem;
+  }
+
+  .hero__face--back {
+    padding: 1.75rem 0.9rem 0.9rem;
+  }
+
+  .hero__back-main {
+    gap: 0.75rem;
+  }
+
+  .hero__back-phone {
+    width: 78px;
+    border-radius: 12px;
+  }
+
+  .hero__back-title {
+    font-size: 1.12rem;
+  }
+
+  .hero__back-sub {
+    font-size: 0.74rem;
   }
 }
 
 @media (max-width: 520px) {
+  .hero__hanger {
+    --sling-space: 2.25rem;
+    --sling-h: 12rem;
+    --eyelet-y: 0.8rem;
+    max-width: 16rem;
+  }
+
+  .hero__pendulum {
+    animation-name: hero-id-swing-mobile;
+  }
+
   .hero__card {
-    max-width: 16.5rem;
-    padding: 0.55rem 0.55rem 0.9rem;
+    padding: 1.55rem 0.55rem 0.9rem;
     gap: 0.75rem;
+  }
+
+  .hero__face--back {
+    padding: 1.5rem 0.75rem 0.75rem;
+  }
+
+  .hero__back-content {
+    gap: 0.5rem;
+  }
+
+  .hero__back-bar {
+    padding-bottom: 0.35rem;
+  }
+
+  .hero__back-kicker,
+  .hero__back-status {
+    font-size: 0.56rem;
+    gap: 0.25rem;
+  }
+
+  .hero__back-main {
+    gap: 0.6rem;
+    padding-block: 0.1rem;
+  }
+
+  .hero__back-phone {
+    width: 58px;
+    border-radius: 10px;
+    border-width: 2px;
+  }
+
+  .hero__back-brand {
+    gap: 0.25rem;
+  }
+
+  .hero__back-title {
+    font-size: 0.98rem;
+  }
+
+  .hero__back-sub {
+    font-size: 0.66rem;
+    line-height: 1.38;
+  }
+
+  .hero__back-creator {
+    gap: 0.35rem;
+    margin-top: 0.1rem;
+    padding-top: 0.35rem;
+  }
+
+  .hero__back-avatar {
+    width: 22px;
+    height: 22px;
+  }
+
+  .hero__back-by {
+    font-size: 0.66rem;
+  }
+
+  .hero__back-stats {
+    padding-top: 0.4rem;
+  }
+
+  .hero__back-num {
+    font-size: 0.88rem;
+  }
+
+  .hero__back-label {
+    font-size: 0.56rem;
+  }
+
+  .hero__back-actions {
+    gap: 0.35rem;
+  }
+
+  .hero__back-btn {
+    min-height: 31px;
+    padding: 0.3rem 0.65rem;
+    gap: 0.3rem;
+    font-size: 0.72rem;
+  }
+
+  .hero__back-btn svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .hero__eyelet {
+    width: 18px;
+    height: 18px;
+  }
+
+  .hero__pin {
+    width: 9px;
+    height: 9px;
   }
 
   .hero__status {
@@ -309,5 +796,12 @@
 
   .hero__util-sep {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__pendulum {
+    animation: none;
+    --swing-deg: -3deg;
   }
 }

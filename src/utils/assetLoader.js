@@ -1,8 +1,8 @@
 // Finds image files by naming convention so components never hard-code paths.
-//   tools     -> src/assets/tools/logo-<key>.(png|svg)
-//   projects  -> src/assets/projects/project-<key>.(png|jpg|jpeg|webp)
-//   expertise -> src/assets/expertise/expertise-<key>.(png|jpg|jpeg|webp)
-//   portrait  -> src/assets/personal/profile-portrait.(png|jpg|jpeg|webp)
+//   tools       -> src/assets/tools/logo-<key>.(png|svg)
+//   projects    -> src/assets/projects/project-<key>.(png|jpg|jpeg|webp)
+//   credentials -> src/assets/credentials/credential-<key>.(png|jpg|jpeg|webp)
+//   portrait    -> src/assets/personal/profile-portrait.(png|jpg|jpeg|webp)
 // A missing file returns null and the component shows a placeholder instead.
 
 const toolFiles = import.meta.glob('../assets/tools/*.{png,svg,webp}', {
@@ -10,10 +10,6 @@ const toolFiles = import.meta.glob('../assets/tools/*.{png,svg,webp}', {
   import: 'default',
 });
 const projectFiles = import.meta.glob('../assets/projects/*.{png,jpg,jpeg,webp}', {
-  eager: true,
-  import: 'default',
-});
-const expertiseFiles = import.meta.glob('../assets/expertise/*.{png,jpg,jpeg,webp}', {
   eager: true,
   import: 'default',
 });
@@ -36,6 +32,5 @@ const findByPrefix = (files, prefix) => {
 
 export const getToolLogo = (key) => findByPrefix(toolFiles, `logo-${key}`);
 export const getProjectImage = (key) => findByPrefix(projectFiles, `project-${key}`);
-export const getExpertiseImage = (key) => findByPrefix(expertiseFiles, `expertise-${key}`);
 export const getCredentialImage = (key) => findByPrefix(credentialFiles, `credential-${key}`);
 export const getPortrait = () => findByPrefix(personalFiles, 'profile-portrait');
