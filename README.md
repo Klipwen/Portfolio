@@ -4,7 +4,7 @@ A responsive personal portfolio built with React, Vite, and Pure CSS using a sof
 
 ## Live Website
 
-- **Live Demo (Vercel):** `<!-- REPLACE_WITH_YOUR_VERCEL_URL -->`
+- **Live Demo (Vercel):** (https://klipwen.vercel.app/)
 - **Repository:** [https://github.com/Klipwen/Portfolio](https://github.com/Klipwen/Portfolio)
 
 ## Key Features
