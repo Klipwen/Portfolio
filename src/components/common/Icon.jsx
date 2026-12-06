@@ -1,4 +1,5 @@
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   ArrowUp,
@@ -25,6 +26,7 @@ import {
   Menu,
   Palette,
   Phone,
+  Send,
   Smartphone,
   Sparkles,
   Star,
@@ -46,6 +48,7 @@ const LinkedinIcon = ({ size = 20 }) => (
 );
 
 const ICONS = {
+  alert: AlertCircle,
   'arrow-left': ArrowLeft,
   'arrow-right': ArrowRight,
   'arrow-up': ArrowUp,
@@ -72,6 +75,7 @@ const ICONS = {
   menu: Menu,
   palette: Palette,
   phone: Phone,
+  send: Send,
   smartphone: Smartphone,
   sparkles: Sparkles,
   star: Star,
